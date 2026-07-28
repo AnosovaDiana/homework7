@@ -81,15 +81,15 @@ public class Main {
         System.out.println("\n\tTask 5\n");
         int charge = 20;
         int minute = 0;
-        int overhits = 0;
-        while (charge < 100 && overhits <= 3) {
+        int overheats = 0;
+        while (charge < 100 && overheats <= 3) {
             minute++;
-            if (overhits == 3) {
+            if (overheats == 3) {
                 System.out.println("Зарядка досрочно завершена, текущий заряд " + charge);
                 break;
             }
             if (minute % 10 == 0) {
-                overhits++;
+                overheats++;
                 System.out.println("Перегрев. Пауза 2 минуты");
                 minute += 2;
                 continue;
