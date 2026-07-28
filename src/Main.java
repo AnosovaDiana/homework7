@@ -7,7 +7,6 @@ public class Main {
         for (int monthDay = 1; monthDay <= 31; monthDay++) {
             if ((monthDay - firstFriday) % 7 == 0) {
                 System.out.println("Сегодня пятница " + monthDay + "е число. Необходимо подготовить отчет");
-                firstFriday += 7;
             }
         }
 
@@ -24,11 +23,12 @@ public class Main {
 
         System.out.println("\n\ttask 2-2\n");
         int distance = 42195;
+        myDistance = 0;
         do {
-            System.out.println("Держитесь! Осталось " + distance + " метров");
-            distance = distance - 500;
+            System.out.println("Держитесь! Осталось " + (fullDistance - myDistance) + " метров");
+            myDistance += 500;
         }
-        while (distance > 0);
+        while (myDistance < distance);
 
 
         System.out.println("\n\tTask 3-1\n");
@@ -71,10 +71,10 @@ public class Main {
             if (month % 6 == 0) {
                 total += (total * 7) / 100;
             }
-            if (total >= 12_000_000) {
+            System.out.println("Месяц " + month + ", сумма " + total);
+            if (total > 12_000_000) {
                 break;
             }
-            System.out.println("Месяц " + month + ", сумма " + total);
         }
 
 
@@ -95,8 +95,9 @@ public class Main {
                 continue;
             }
             charge += 2;
-            System.out.println("Время зарядки составило " + minute + " минут, заряд составляет " + charge);
+
         }
+        System.out.println("Время зарядки составило " + minute + " минуты, заряд составляет " + charge);
     }
 }
 
